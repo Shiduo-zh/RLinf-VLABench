@@ -15,7 +15,7 @@ SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
 
 SUPPORTED_TARGETS=("embodied" "reason")
 SUPPORTED_MODELS=("openvla" "openvla-oft" "openpi" "gr00t")
-SUPPORTED_ENVS=("behavior" "maniskill_libero" "metaworld" "calvin" "isaaclab" "robocasa" "franka")
+SUPPORTED_ENVS=("behavior" "maniskill_libero" "metaworld" "calvin" "isaaclab" "robocasa" "franka" "vlabench")
 
 # Ensure uv is installed
 if ! command -v uv &> /dev/null; then
@@ -303,6 +303,13 @@ install_openpi_model() {
             install_prebuilt_flash_attn
             install_robocasa_env
             ;;
+        vlabench)
+            create_and_sync_venv
+            install_common_embodied_deps
+            UV_TORCH_BACKEND=auto GIT_LFS_SKIP_SMUDGE=1 uv pip install -r $SCRIPT_DIR/embodied/models/openpi.txt
+            install_prebuilt_flash_attn
+            install_vlabench_env
+            ;;
         *)
             echo "Environment '$ENV_NAME' is not supported for OpenPI model." >&2
             exit 1
@@ -433,6 +440,14 @@ install_robocasa_env() {
     uv pip install -e "$robocasa_dir"
     uv pip install protobuf==6.33.0
     python -m robocasa.scripts.setup_macros
+}
+
+install_vlabench_env(){
+    local vlabench_dir
+    # vlabench_dir=$(clone_or_reuse_repo VLABENCH_PATH "$VENV_DIR/vlabench" https://github.com/OpenMOSS/VLABench.git)
+    vlabench_dir="/home/shiduo/projects/VLABench"
+    uv pip install -r "$vlabench_dir/requirements.txt"
+    uv pip install -e "$vlabench_dir"
 }
 
 install_franka_env() {
