@@ -1,2 +1,2 @@
 
-openpi @ git+https://github.com/Shiduo-zh/openpi.git@pi05
+openpi @ git+https://github.com/RLinf/openpi

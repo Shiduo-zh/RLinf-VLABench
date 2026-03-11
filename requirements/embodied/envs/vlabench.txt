@@ -1,0 +1,4 @@
+mujoco==3.2.2
+dm_control==1.0.22
+open3d==0.18.0
+mediapy==1.2.0
